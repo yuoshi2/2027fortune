@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>카드로 미리보는 2027년</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -50,10 +51,11 @@
       z-index: 0;
     }
 
-    /* App container */
+    /* App container: 스마트폰·태블릿·노트북 모두 대응 */
     .app-shell {
       position: relative;
       z-index: 1;
+      width: 100%;
       max-width: 500px;
       min-height: 100vh;
       margin: 0 auto;
@@ -220,6 +222,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
+      width: 100%;
       max-width: 380px;
       margin: 0 auto;
     }
@@ -561,6 +564,7 @@
     }
 
     .action-row {
+      width: 100%;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
@@ -656,6 +660,23 @@
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
+    }
+
+    /* 태블릿(갤탭, 아이패드 등) 및 노트북 화면 최적화 */
+    @media (min-width: 768px) {
+      .app-shell {
+        max-width: 580px;
+        padding: 36px 24px 44px;
+      }
+
+      .slot-steps,
+      .tarot-grid {
+        max-width: 440px;
+      }
+
+      .result-cards-row {
+        max-width: 480px;
+      }
     }
   </style>
 </head>
